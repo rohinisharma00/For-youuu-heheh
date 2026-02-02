@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Angan — Private</title>
+  < meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: radial-gradient(circle at top, #0f0f14, #050507);
+      color: #e8e8ea;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      width: 92%;
+      max-width: 600px;
+      background: rgba(20,20,30,0.9);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    h1, h2 {
+      text-align: center;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    p {
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    input, textarea, button, select {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      background: #b39ddb;
+      color: #050507;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .hidden { display: none; }
+
+    .question {
+      margin-top: 26px;
+    }
+
+    .divider {
+      margin: 30px 0;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .soft {
+      font-style: italic;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- STEP 1: PRIVATE CODE -->
+  <div id="codeGate">
+    <h1>Private Access</h1>
+    <p class="soft">This space exists quietly. Only for us.</p>
+    <input type="password" id="codeInput" placeholder="Enter private code">
+    <button onclick="checkCode()">Enter</button>
+  </div>
+
+  <!-- STEP 2: NAME -->
+  <div id="nameGate" class="hidden">
+    <h1>Your Name</h1>
+    <p class="soft">Names decide which door opens.</p>
+    <input id="nameInput" placeholder="Type your name">
+    <button onclick="checkName()">Continue</button>
+  </div>
+
+  <!-- ANGAN VIEW -->
+  <div id="anganView" class="hidden">
+    <h2>Welcome, Angan</h2>
+    <p class="soft">
+      Distance does not undo intention.  
+      It only teaches patience.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="question">
+      <p>Do you feel connected to Rohini, even in silence?</p>
+      <textarea id="q1"></textarea>
+    </div>
+
+    <div class="question">
+      <p>What is the first thing you want to do when we meet for the first time?</p>
+      <textarea id="q2"></textarea>
+    </div>
+
+    <div class="question">
+      <p>What part of this distance scares you — and what part feels worth it?</p>
+      <textarea id="q3"></textarea>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>Poetic Completion</h2>
+    <p class="soft">Choose how the line should end.</p>
+
+    <p>“Even before I touched you, I already knew…”</p>
+    <select id="poemChoice">
+      <option value="">— choose —</option>
+      <option>you would feel like recognition</option>
+      <option>distance would never make you unfamiliar</option>
+      <option>my patience had a reason</option>
+      <option>you would arrive slowly, but fully</option>
+    </select>
+
+    <button onclick="saveAngan()">Save My Words</button>
+  </div>
+
+  <!-- ROHINI VIEW -->
+  <div id="rohiniView" class="hidden">
+    <h2>Rohini</h2>
+    <p class="soft">
+      This is not control.  
+      This is care.
+    </p>
+
+    <div class="divider"></div>
+
+    <p><strong>His answers:</strong></p>
+
+    <p><em>Connection</em></p>
+    <p id="a1"></p>
+
+    <p><em>First Meeting</em></p>
+    <p id="a2"></p>
+
+    <p><em>Distance</em></p>
+    <p id="a3"></p>
+
+    <p><em>Poetic Line</em></p>
+    <p id="aPoem"></p>
+
+    <div class="divider"></div>
+
+    <p class="soft">
+      You can add more games later.  
+      This space will grow as you do.
+    </p>
+  </div>
+
+</div>
+
+<script>
+  function checkCode() {
+    if (document.getElementById("codeInput").value === "50825") {
+      document.getElementById("codeGate").classList.add("hidden");
+      document.getElementById("nameGate").classList.remove("hidden");
+    } else {
+      alert("Wrong code.");
+    }
+  }
+
+  function checkName() {
+    const name = document.getElementById("nameInput").value.trim().toLowerCase();
+    document.getElementById("nameGate").classList.add("hidden");
+
+    if (name === "angan") {
+      document.getElementById("anganView").classList.remove("hidden");
+    } else if (name === "rohini") {
+      document.getElementById("rohiniView").classList.remove("hidden");
+      loadAnswers();
+    } else {
+      alert("This space isn’t meant for you.");
+      location.reload();
+    }
+  }
+
+  function saveAngan() {
+    localStorage.setItem("q1", document.getElementById("q1").value);
+    localStorage.setItem("q2", document.getElementById("q2").value);
+    localStorage.setItem("q3", document.getElementById("q3").value);
+    localStorage.setItem("poem", document.getElementById("poemChoice").value);
+    alert("Saved.");
+  }
+
+  function loadAnswers() {
+    document.getElementById("a1").innerText = localStorage.getItem("q1") || "—";
+    document.getElementById("a2").innerText = localStorage.getItem("q2") || "—";
+    document.getElementById("a3").innerText = localStorage.getItem("q3") || "—";
+    document.getElementById("aPoem").innerText = localStorage.getItem("poem") || "—";
+  }
+</script>
+
+</body>
+                   </html>
